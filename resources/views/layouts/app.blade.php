@@ -1,5 +1,4 @@
-<x-layouts::app.sidebar :title="$title ?? null">
-    <flux:main>
-        {{ $slot }}
-    </flux:main>
-</x-layouts::app.sidebar>
+<!DOCTYPE html><html lang="ru"><head>@include('partials.head')</head><body>
+<header class="topbar"><a class="brand" href="{{ route('home') }}"><span class="brand-icon">+</span> MedLine<span class="brand-caption">Частная клиника</span></a><nav aria-label="Основное меню">@if(auth()->user()->isAdmin())<a href="{{ route('admin.orders') }}" wire:navigate>Все записи</a>@else<a href="{{ route('orders.index') }}" wire:navigate>Мои записи</a><a href="{{ route('orders.create') }}" wire:navigate>Записаться к врачу</a>@endif
+<form method="POST" action="{{ route('logout') }}">@csrf<button class="logout" type="submit">Выйти</button></form></nav></header>
+<main class="workspace"><div class="identity"><span class="eyebrow">{{ auth()->user()->isAdmin() ? 'ПАНЕЛЬ АДМИНИСТРАТОРА' : 'ЛИЧНЫЙ КАБИНЕТ' }}</span><p>{{ auth()->user()->fullName() }}</p></div><div class="panel">{{ $slot }}</div></main><footer>MedLine · С заботой о вашем здоровье</footer>@fluxScripts</body></html>

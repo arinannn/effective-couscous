@@ -1,3 +1,4 @@
-<x-layouts::auth.simple :title="$title ?? null">
-    {{ $slot }}
-</x-layouts::auth.simple>
+<!DOCTYPE html><html lang="ru"><head>@include('partials.head')</head><body>
+<header class="topbar"><a class="brand" href="{{ route('home') }}"><span class="brand-icon">+</span> MedLine<span class="brand-caption">Частная клиника</span></a><span class="quiet">Забота начинается здесь</span></header>
+<main class="auth-shell"><aside class="intro"><span class="eyebrow">ВАШЕ ЗДОРОВЬЕ · НАШ ПРИОРИТЕТ</span><h1>Ближе к врачу.<br>Ближе к здоровью.</h1><p>Записывайтесь на приём в удобное время и следите за статусом записи в личном кабинете.</p><div class="intro-note"><span>01</span><div><strong>Всё в одном месте</strong><p>Врачи, записи и история обращений</p></div></div><div class="intro-note"><span>02</span><div><strong>Без лишних звонков</strong><p>Заявка на приём за несколько минут</p></div></div></aside>
+<section class="panel auth-panel">{{ $slot }}</section></main><footer>MedLine · Портал записи пациентов на приём</footer>@fluxScripts</body></html>
